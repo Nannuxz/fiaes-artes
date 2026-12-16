@@ -1,243 +1,650 @@
+/* ========================================
+   FIÃES ARTES V2.1
+   RESPONSIVIDADE
+======================================== */
+
+
+/* ========================================
+   NOTEBOOKS
+======================================== */
+
 @media (max-width: 1100px) {
 
     .container {
+
         width: 92%;
+
     }
 
     .hero-container {
+
         gap: 25px;
+
     }
 
     .hero h1 {
+
         font-size: 5.5rem;
+
     }
 
     .navbar {
+
         gap: 25px;
+
     }
 
     .section-image img {
+
         height: 480px;
+
     }
 
 }
+
+
+/* ========================================
+   TABLETS E MENU MOBILE
+======================================== */
 
 @media (max-width: 900px) {
 
     :root {
+
         --header-height: 82px;
+
         --section-spacing: 75px;
+
+    }
+
+    /* HEADER */
+
+    .header {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 9999;
+
+        overflow: visible;
+
+    }
+
+    .header-container {
+
+        height: var(--header-height);
+
+    }
+
+    .header.scrolled .header-container {
+
+        height: 74px;
+
     }
 
     .logo img {
+
         width: 74px;
+
+    }
+
+    .header.scrolled .logo img {
+
+        width: 65px;
+
     }
 
     .contact-button {
+
         display: none;
+
     }
+
+    .header-actions {
+
+        position: relative;
+
+        z-index: 10;
+
+        gap: 18px;
+
+    }
+
+    /* BOTÃO HAMBÚRGUER */
 
     .menu-toggle {
-        display: grid;
-        place-items: center;
+
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 46px;
+
+        height: 46px;
 
         font-size: 2rem;
+
         color: var(--green);
+
+        border-radius: 50%;
+
+        cursor: pointer;
+
+        pointer-events: auto;
+
+        touch-action: manipulation;
+
+        transition: var(--transition);
+
+        -webkit-tap-highlight-color: transparent;
+
     }
 
-    .mobile-contact {
-        display: block;
+    .menu-toggle i {
+
+        pointer-events: none;
+
     }
+
+    .menu-toggle.active {
+
+        background: var(--green);
+
+        color: white;
+
+    }
+
+    /* MENU */
 
     .navbar {
+
         position: absolute;
+
         top: 100%;
+
         left: 0;
 
         width: 100%;
 
-        background: var(--background);
-
         display: flex;
+
         flex-direction: column;
 
-        gap: 15px;
-        padding: 30px;
+        align-items: stretch;
 
-        box-shadow: var(--shadow);
+        gap: 0;
+
+        padding: 15px 6% 30px;
+
+        background: var(--background);
+
+        border-radius: 0 0 24px 24px;
+
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.10);
 
         opacity: 0;
+
         visibility: hidden;
+
+        pointer-events: none;
 
         transform: translateY(-15px);
 
-        transition: var(--transition);
+        transition:
+
+            opacity 0.3s ease,
+
+            visibility 0.3s ease,
+
+            transform 0.3s ease;
+
+        z-index: 9;
+
+        max-height: 75dvh;
+
+        overflow-y: auto;
+
     }
 
     .navbar.open {
+
         opacity: 1;
+
         visibility: visible;
+
+        pointer-events: auto;
+
         transform: translateY(0);
+
     }
 
+    .navbar .nav-link {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        width: 100%;
+
+        padding: 16px 5px;
+
+        font-size: 1.6rem;
+
+        border-bottom: 1px solid var(--border);
+
+        transition: var(--transition);
+
+    }
+
+    .navbar .nav-link:last-child {
+
+        border-bottom: none;
+
+    }
+
+    .navbar .nav-link::after {
+
+        display: none;
+
+    }
+
+    .navbar .nav-link.active {
+
+        color: var(--terracotta);
+
+    }
+
+    .navbar .nav-link:active {
+
+        padding-left: 12px;
+
+    }
+
+    .mobile-contact {
+
+        display: flex;
+
+    }
+
+    /* HERO */
+
     .hero h1 {
+
         font-size: 4.5rem;
+
     }
 
     .hero-actions {
+
         gap: 20px;
+
     }
 
     .hero-art img {
+
         height: 500px;
+
     }
+
+    /* PRODUTOS */
 
     .products-grid {
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
     }
 
+    /* SEÇÕES */
+
     .split {
+
         grid-template-columns: 1fr;
+
     }
 
     .section-image img {
+
         height: auto;
+
         max-height: 550px;
+
         object-fit: contain;
+
     }
 
+    /* GALERIA */
+
     .gallery-grid {
+
         columns: 2;
+
     }
 
 }
+
+
+/* ========================================
+   CELULARES
+======================================== */
 
 @media (max-width: 700px) {
 
     :root {
+
         --section-spacing: 60px;
+
     }
 
     .container {
+
         width: 89%;
+
     }
 
     .header-actions {
-        gap: 20px;
+
+        gap: 15px;
+
     }
 
+    .favorite-button {
+
+        width: 44px;
+
+        height: 44px;
+
+    }
+
+    /* HERO */
+
     .hero-container {
+
         grid-template-columns: 1fr;
+
         min-height: auto;
+
         gap: 0;
+
     }
 
     .hero-content {
+
         text-align: center;
+
         padding: 45px 0 15px;
+
     }
 
     .hero h1 {
+
         font-size: clamp(3.6rem, 13vw, 5.5rem);
+
         margin-bottom: 22px;
+
     }
 
     .hero-content p {
+
         margin: 0 auto 25px;
+
         font-size: 1rem;
+
     }
 
     .eyebrow {
+
         font-size: 0.72rem;
+
         letter-spacing: 0.18em;
+
     }
 
     .hero-actions {
+
         flex-direction: column;
+
         justify-content: center;
+
         gap: 16px;
+
     }
 
     .hero-actions .btn-primary {
+
         min-width: 220px;
+
     }
 
     .hero-art img {
+
         height: auto;
+
         max-height: 480px;
+
         width: 100%;
+
         object-fit: contain;
+
     }
 
+    /* CARROSSEL */
+
     .carousel-controls {
+
         justify-content: center;
+
         margin-top: 28px;
+
     }
 
     .carousel-controls button {
-        width: 40px;
-        height: 40px;
+
+        width: 44px;
+
+        height: 44px;
+
     }
 
+    /* TÍTULOS */
+
     .section-heading {
+
         margin-bottom: 28px;
+
+        gap: 12px;
+
     }
 
     .section-heading h2 {
+
         font-size: clamp(1.8rem, 6.8vw, 2.6rem);
+
     }
 
     .section-heading .text-link {
+
         flex-shrink: 0;
+
         font-size: 0.85rem;
+
     }
+
+    /* PRODUTOS */
 
     .products-grid {
+
         grid-template-columns: 1fr;
+
         gap: 35px;
+
     }
 
+    .product-card:hover img {
+
+        transform: none;
+
+    }
+
+    .save-product {
+
+        width: 46px;
+
+        height: 46px;
+
+    }
+
+    /* FILTROS */
+
     .catalog-tools {
+
         flex-direction: column;
+
     }
 
     .catalog-tools input,
+
     .catalog-tools select {
+
         width: 100%;
+
+        font-size: 16px;
+
     }
 
+    /* GALERIA */
+
     .gallery-grid {
+
         column-gap: 12px;
+
     }
 
     .gallery-item {
+
         margin-bottom: 12px;
+
     }
 
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-    }
+    /* FAQ */
 
     .faq summary {
+
         font-size: 1.4rem;
+
     }
 
+    /* FOOTER */
+
+    .footer-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    /* MODAIS */
+
     dialog {
+
+        width: 92%;
+
         padding: 20px;
+
+        max-height: 88dvh;
+
+    }
+
+    dialog img {
+
+        max-height: 45dvh;
+
+    }
+
+    dialog .btn-primary {
+
+        width: 100%;
+
+    }
+
+    #orderForm input,
+
+    #orderForm textarea {
+
+        width: 100%;
+
+        font-size: 16px;
+
+    }
+
+    /* NOTIFICAÇÕES */
+
+    .toast {
+
+        left: 20px;
+
+        right: 20px;
+
+        bottom: calc(20px + env(safe-area-inset-bottom));
+
+        justify-content: center;
+
+        text-align: center;
+
     }
 
 }
 
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
 @media (max-width: 380px) {
 
     .hero h1 {
+
         font-size: 3.3rem;
+
     }
 
     .btn-primary {
+
         padding: 14px 22px;
+
         font-size: 0.92rem;
+
+    }
+
+    .header-actions {
+
+        gap: 8px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 1.8rem;
+
+    }
+
+    .section-heading .text-link {
+
+        font-size: 0.78rem;
+
+    }
+
+    .logo img {
+
+        width: 65px;
+
     }
 
 }
