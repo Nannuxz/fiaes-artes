@@ -1,528 +1,243 @@
-/* =====================================================
-   RESPONSIVE - FIÃES ARTES
-   ===================================================== */
+@media (max-width: 1100px) {
 
-
-/* =========================
-   TABLET / NOTEBOOK
-   ========================= */
-
-@media (max-width: 1200px){
-
-    .container{
-        width:92%;
+    .container {
+        width: 92%;
     }
 
-    .hero{
-        padding-top:80px;
+    .hero-container {
+        gap: 25px;
     }
 
-    .hero-grid{
-        gap:50px;
+    .hero h1 {
+        font-size: 5.5rem;
     }
 
-    .hero h1{
-        font-size:4rem;
+    .navbar {
+        gap: 25px;
     }
 
-    .custom-grid{
-        gap:50px;
-    }
-
-    .custom-content h2{
-        font-size:3rem;
-    }
-
-    .section-title{
-        margin-bottom:55px;
+    .section-image img {
+        height: 480px;
     }
 
 }
 
+@media (max-width: 900px) {
 
-/* =========================
-   TABLET
-   ========================= */
-
-@media (max-width: 992px){
-
-    /* HEADER */
-
-    .header .container{
-        padding:15px 0;
+    :root {
+        --header-height: 82px;
+        --section-spacing: 75px;
     }
 
-    .logo img{
-        width:130px;
+    .logo img {
+        width: 74px;
     }
 
-    .navbar ul{
-        gap:22px;
+    .contact-button {
+        display: none;
     }
 
-    .navbar a{
-        font-size:.9rem;
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+
+        font-size: 2rem;
+        color: var(--green);
     }
 
-    .header-icons{
-        gap:8px;
+    .mobile-contact {
+        display: block;
     }
 
-    .icon-btn{
-        width:40px;
-        height:40px;
-        font-size:1.2rem;
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--background);
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 15px;
+        padding: 30px;
+
+        box-shadow: var(--shadow);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-15px);
+
+        transition: var(--transition);
     }
 
-
-    /* HERO */
-
-    .hero{
-        padding:120px 0 80px;
-        min-height:auto;
+    .navbar.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
     }
 
-    .hero-grid{
-        grid-template-columns:1fr;
-        gap:50px;
-        text-align:center;
+    .hero h1 {
+        font-size: 4.5rem;
     }
 
-    .hero-text{
-        order:2;
+    .hero-actions {
+        gap: 20px;
     }
 
-    .hero-image{
-        order:1;
-        max-width:650px;
-        width:100%;
-        margin:auto;
+    .hero-art img {
+        height: 500px;
     }
 
-    .hero-image::before{
-        display:none;
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hero h1{
-        font-size:3.8rem;
+    .split {
+        grid-template-columns: 1fr;
     }
 
-    .hero p{
-        max-width:650px;
-        margin:0 auto 30px;
+    .section-image img {
+        height: auto;
+        max-height: 550px;
+        object-fit: contain;
     }
 
-    .hero-buttons{
-        justify-content:center;
-        flex-wrap:wrap;
-    }
-
-
-    /* CATEGORIAS */
-
-    #categorias{
-        padding:90px 0;
-    }
-
-    .categories{
-        grid-template-columns:repeat(2,1fr);
-        gap:25px;
-    }
-
-    .category img{
-        height:280px;
-    }
-
-    .category h3{
-        font-size:1.6rem;
-        padding:20px;
-    }
-
-
-    /* PRODUTOS */
-
-    #produtos{
-        padding:90px 0;
-    }
-
-    .products{
-        grid-template-columns:repeat(2,1fr);
-        gap:25px;
-    }
-
-    .product-card img{
-        height:320px;
-    }
-
-    .product-info{
-        padding:22px;
-        text-align:center;
-    }
-
-    .product-info .btn{
-        display:block;
-        width:max-content;
-        margin:0 auto;
-    }
-
-
-    /* ENCOMENDAS */
-
-    .custom-order{
-        padding:100px 0;
-    }
-
-    .custom-grid{
-        grid-template-columns:1fr;
-        gap:50px;
-        text-align:center;
-    }
-
-    .custom-image{
-        max-width:650px;
-        margin:auto;
-    }
-
-    .custom-content h2{
-        font-size:3rem;
-    }
-
-
-    /* BENEFICIOS */
-
-    .benefits-grid{
-        grid-template-columns:repeat(2,1fr);
-        gap:25px;
-    }
-
-
-    /* DEPOIMENTOS */
-
-    .testimonial-grid{
-        grid-template-columns:repeat(2,1fr);
-        gap:25px;
-    }
-
-
-    /* GALERIA */
-
-    .gallery-grid{
-        columns:2;
-        column-gap:18px;
-    }
-
-
-    /* NEWSLETTER */
-
-    #newsletter form{
-        width:100%;
-        max-width:600px;
-        margin:auto;
-    }
-
-
-    /* FOOTER */
-
-    .footer-grid{
-        grid-template-columns:1fr 1fr;
-        gap:40px;
+    .gallery-grid {
+        columns: 2;
     }
 
 }
 
+@media (max-width: 700px) {
 
-/* =========================
-   CELULAR
-   ========================= */
-
-@media (max-width: 768px){
-
-    /* HEADER */
-
-    .header .container{
-        padding:10px 0;
+    :root {
+        --section-spacing: 60px;
     }
 
-    .navbar{
-        display:none;
+    .container {
+        width: 89%;
     }
 
-    .logo img{
-        width:55px;
+    .header-actions {
+        gap: 20px;
     }
 
-    .header-icons{
-        gap:6px;
+    .hero-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 0;
     }
 
-    .icon-btn{
-        width:36px;
-        height:36px;
-        font-size:1.1rem;
+    .hero-content {
+        text-align: center;
+        padding: 45px 0 15px;
     }
 
-
-    /* HERO */
-
-    .hero{
-        padding:100px 0 60px;
+    .hero h1 {
+        font-size: clamp(3.6rem, 13vw, 5.5rem);
+        margin-bottom: 22px;
     }
 
-    .hero-grid{
-        gap:35px;
+    .hero-content p {
+        margin: 0 auto 25px;
+        font-size: 1rem;
     }
 
-    .hero h1{
-        font-size:3rem;
-        line-height:1.05;
-        margin:20px 0;
+    .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
     }
 
-    .hero p{
-        font-size:.95rem;
-        line-height:1.7;
+    .hero-actions {
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
     }
 
-    .hero-buttons{
-        flex-direction:column;
-        align-items:stretch;
-        gap:12px;
+    .hero-actions .btn-primary {
+        min-width: 220px;
     }
 
-    .hero-buttons .btn{
-        width:100%;
+    .hero-art img {
+        height: auto;
+        max-height: 480px;
+        width: 100%;
+        object-fit: contain;
     }
 
-    .hero-image img{
-        border-radius:18px;
+    .carousel-controls {
+        justify-content: center;
+        margin-top: 28px;
     }
 
-
-    /* TITULOS */
-
-    .section-title{
-        margin-bottom:40px;
+    .carousel-controls button {
+        width: 40px;
+        height: 40px;
     }
 
-    .section-title h2{
-        font-size:2.3rem;
+    .section-heading {
+        margin-bottom: 28px;
     }
 
-
-    /* CATEGORIAS */
-
-    #categorias{
-        padding:75px 0;
+    .section-heading h2 {
+        font-size: clamp(1.8rem, 6.8vw, 2.6rem);
     }
 
-    .categories{
-        grid-template-columns:1fr;
-        gap:22px;
+    .section-heading .text-link {
+        flex-shrink: 0;
+        font-size: 0.85rem;
     }
 
-    .category img{
-        height:260px;
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
-    .category h3{
-        font-size:1.5rem;
-        padding:18px;
+    .catalog-tools {
+        flex-direction: column;
     }
 
-
-    /* PRODUTOS */
-
-    #produtos{
-        padding:75px 0;
+    .catalog-tools input,
+    .catalog-tools select {
+        width: 100%;
     }
 
-    .products{
-        grid-template-columns:1fr;
-        gap:25px;
+    .gallery-grid {
+        column-gap: 12px;
     }
 
-    .product-card img{
-        height:330px;
+    .gallery-item {
+        margin-bottom: 12px;
     }
 
-    .product-info{
-        padding:24px 20px;
-        text-align:center;
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .product-info h3{
-        font-size:1.7rem;
+    .faq summary {
+        font-size: 1.4rem;
     }
 
-    .product-info .btn{
-        display:block;
-        width:100%;
-        margin:0 auto;
-    }
-
-
-    /* ENCOMENDAS */
-
-    .custom-order{
-        padding:80px 0;
-    }
-
-    .custom-grid{
-        gap:35px;
-    }
-
-    .custom-content h2{
-        font-size:2.4rem;
-    }
-
-    .custom-content p{
-        line-height:1.7;
-    }
-
-
-    /* BENEFICIOS */
-
-    .benefits-grid{
-        grid-template-columns:1fr;
-        gap:20px;
-    }
-
-
-    /* GALERIA */
-
-    .gallery-grid{
-        columns:2;
-        column-gap:12px;
-    }
-
-    .gallery-grid img{
-        margin-bottom:12px;
-        border-radius:12px;
-    }
-
-
-    /* DEPOIMENTOS */
-
-    .testimonial-grid{
-        grid-template-columns:1fr;
-        gap:20px;
-    }
-
-
-    /* NEWSLETTER */
-
-    #newsletter form{
-        flex-direction:column;
-        gap:12px;
-    }
-
-    #newsletter input{
-        width:100%;
-    }
-
-    #newsletter button{
-        width:100%;
-    }
-
-
-    /* FOOTER */
-
-    .footer-grid{
-        grid-template-columns:1fr;
-        text-align:center;
-        gap:35px;
-    }
-
-    .footer-logo{
-        margin:0 auto 25px;
+    dialog {
+        padding: 20px;
     }
 
 }
 
+@media (max-width: 380px) {
 
-/* =========================
-   CELULAR PEQUENO
-   ========================= */
-
-@media (max-width: 480px){
-
-    .container{
-        width:90%;
+    .hero h1 {
+        font-size: 3.3rem;
     }
 
-
-    /* HEADER */
-
-    .header .container{
-        padding:8px 0;
-    }
-
-    .logo img{
-        width:50px;
-    }
-
-    .icon-btn{
-        width:34px;
-        height:34px;
-        font-size:1rem;
-    }
-
-
-    /* HERO */
-
-    .hero{
-        padding:90px 0 50px;
-    }
-
-    .hero h1{
-        font-size:2.4rem;
-    }
-
-    .hero p{
-        font-size:.9rem;
-    }
-
-
-    /* TITULOS */
-
-    .section-title h2{
-        font-size:2rem;
-    }
-
-    .section-title span{
-        font-size:.75rem;
-    }
-
-
-    /* CATEGORIAS */
-
-    .category img{
-        height:220px;
-    }
-
-
-    /* PRODUTOS */
-
-    .product-card img{
-        height:280px;
-    }
-
-    .product-info h3{
-        font-size:1.5rem;
-    }
-
-
-    /* ENCOMENDAS */
-
-    .custom-content h2{
-        font-size:2.2rem;
-    }
-
-
-    /* GALERIA */
-
-    .gallery-grid{
-        columns:1;
+    .btn-primary {
+        padding: 14px 22px;
+        font-size: 0.92rem;
     }
 
 }
