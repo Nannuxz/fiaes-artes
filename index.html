@@ -275,35 +275,78 @@
 
                 </div>
 
-                <div class="catalog-tools" id="catalogTools" hidden>
+                <!-- ========================================
+     FILTROS RECOLHÍVEIS
+========================================= -->
 
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Pesquisar uma obra..."
-                        aria-label="Pesquisar obras">
+<details class="catalog-panel">
 
-                    <select id="categoryFilter"
-                        aria-label="Filtrar categoria">
+    <summary>
 
-                        <option value="all">Todas as categorias</option>
-                        <option value="animais">Animais</option>
-                        <option value="repinturas">Repinturas</option>
-                        <option value="religioso">Religioso</option>
-                        <option value="personalizados">Personalizados</option>
+        <i class="bx bx-slider-alt"></i>
 
-                    </select>
+        Pesquisar e filtrar obras
 
-                    <select id="sortProducts"
-                        aria-label="Ordenar obras">
+    </summary>
 
-                        <option value="default">Destaques</option>
-                        <option value="asc">Menor preço</option>
-                        <option value="desc">Maior preço</option>
+    <div
+        class="catalog-tools"
+        id="catalogTools"
+        hidden>
 
-                    </select>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Pesquisar uma obra..."
+            aria-label="Pesquisar obras">
 
-                </div>
+        <select
+            id="categoryFilter"
+            aria-label="Filtrar categoria">
+
+            <option value="all">
+                Todas as categorias
+            </option>
+
+            <option value="animais">
+                Animais
+            </option>
+
+            <option value="repinturas">
+                Repinturas
+            </option>
+
+            <option value="religioso">
+                Religioso
+            </option>
+
+            <option value="personalizados">
+                Personalizados
+            </option>
+
+        </select>
+
+        <select
+            id="sortProducts"
+            aria-label="Ordenar obras">
+
+            <option value="default">
+                Destaques
+            </option>
+
+            <option value="asc">
+                Menor preço
+            </option>
+
+            <option value="desc">
+                Maior preço
+            </option>
+
+        </select>
+
+    </div>
+
+</details>
 
                 <div class="products-grid" id="productsGrid">
 
