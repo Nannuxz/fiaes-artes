@@ -3,6 +3,10 @@
 
 <head>
 
+    <!-- ========================================
+         CONFIGURAÇÕES GERAIS
+    ========================================= -->
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -10,14 +14,33 @@
 
     <title>Fiães Artes | A vida em tons de arte</title>
 
-    <!-- SEO -->
+    <meta name="theme-color" content="#F8F3EB">
+
+
+    <!-- ========================================
+         SEO
+    ========================================= -->
 
     <meta name="description"
-        content="Pinturas artesanais, obras exclusivas e encomendas personalizadas. Conheça a Fiães Artes.">
+        content="Conheça a Fiães Artes. Pinturas artesanais, quadros pintados à mão e encomendas personalizadas para decorar, presentear e eternizar momentos.">
 
-    <meta name="theme-color" content="#FAF7F0">
+    <meta name="author" content="Fiães Artes">
 
-    <link rel="canonical" href="https://fiãesartes.com.br/">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical"
+        href="https://fiãesartes.com.br/">
+
+
+    <!-- ========================================
+         OPEN GRAPH
+    ========================================= -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="pt_BR">
+
+    <meta property="og:site_name" content="Fiães Artes">
 
     <meta property="og:title"
         content="Fiães Artes | A vida em tons de arte">
@@ -25,130 +48,200 @@
     <meta property="og:description"
         content="Pinturas feitas à mão para guardar histórias e dar vida ao seu espaço.">
 
-    <meta property="og:image"
-        content="https://fiãesartes.com.br/img/logo.png">
-
-    <meta property="og:type" content="website">
-
     <meta property="og:url"
         content="https://fiãesartes.com.br/">
 
-    <!-- FAVICON -->
+    <meta property="og:image"
+        content="https://fiãesartes.com.br/img/logo.png">
 
-    <link rel="icon" href="img/favicon.png">
 
-    <link rel="apple-touch-icon" href="img/logo.png">
+    <!-- ========================================
+         FAVICON
+    ========================================= -->
 
-    <!-- FONTES -->
+    <link rel="icon"
+        type="image/png"
+        href="img/favicon.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="apple-touch-icon"
+        href="img/logo.png">
 
-    <link rel="preconnect" href="https://fonts.gstatic.com"
+    <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
+    <meta name="apple-mobile-web-app-title"
+        content="Fiães Artes">
+
+
+    <!-- ========================================
+         GOOGLE FONTS
+    ========================================= -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
         crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- ÍCONES -->
 
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    <!-- ========================================
+         BOXICONS
+    ========================================= -->
+
+    <link
+        href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
         rel="stylesheet">
 
-    <!-- CSS -->
 
-  <!-- ========================================
-     CSS - FIÃES ARTES V2.2
-========================================= -->
+    <!-- ========================================
+         CSS - FIÃES ARTES V2.3
+    ========================================= -->
 
-    <link rel="stylesheet" href="css/variables.css?v=2.2">
+    <link rel="stylesheet" href="css/variables.css?v=2.3">
 
-    <link rel="stylesheet" href="css/style.css?v=2.2">
+    <link rel="stylesheet" href="css/style.css?v=2.3">
 
-    <link rel="stylesheet" href="css/header.css?v=2.2">
+    <link rel="stylesheet" href="css/header.css?v=2.3">
 
-    <link rel="stylesheet" href="css/hero.css?v=2.2">
+    <link rel="stylesheet" href="css/hero.css?v=2.3">
 
-    <link rel="stylesheet" href="css/products.css?v=2.2">
+    <link rel="stylesheet" href="css/products.css?v=2.3">
 
-    <link rel="stylesheet" href="css/sections.css?v=2.2">
+    <link rel="stylesheet" href="css/sections.css?v=2.3">
 
-    <link rel="stylesheet" href="css/animations.css?v=2.2">
+    <link rel="stylesheet" href="css/animations.css?v=2.3">
 
-    <link rel="stylesheet" href="css/responsive.css?v=2.2">
+    <link rel="stylesheet" href="css/responsive.css?v=2.3">
 
-    <link rel="stylesheet" href="css/redesign.css?v=2.2">
+    <link rel="stylesheet" href="css/redesign.css?v=2.3">
+
+    <link rel="stylesheet" href="css/identity.css?v=2.3">
 
 </head>
 
+
 <body>
 
-    <!-- ==================================
+    <!-- ========================================
          HEADER
-    =================================== -->
+    ========================================= -->
 
     <header class="header" id="header">
 
         <div class="container header-container">
 
-            <a href="#inicio" class="logo">
 
-                <img src="img/logo.png"
+            <!-- LOGO -->
+
+            <a href="#inicio"
+                class="logo"
+                aria-label="Fiães Artes - Página inicial">
+
+                <img
+                    src="img/logo.png"
                     alt="Fiães Artes">
 
             </a>
 
-            <nav class="navbar" id="navbar"
+
+            <!-- NAVEGAÇÃO -->
+
+            <nav
+                class="navbar"
+                id="navbar"
                 aria-label="Navegação principal">
 
                 <a href="#inicio" class="nav-link active">
+
                     Início
+
                 </a>
 
                 <a href="#colecao" class="nav-link">
+
                     Coleção
+
                 </a>
 
                 <a href="#encomendas" class="nav-link">
+
                     Encomendas
+
                 </a>
 
                 <a href="#artista" class="nav-link">
+
                     A artista
+
                 </a>
 
-                <a href="#contato" class="nav-link mobile-contact">
+                <a href="#contato"
+                    class="nav-link mobile-contact">
+
                     Contato
+
                 </a>
 
             </nav>
 
+
+            <!-- AÇÕES DO HEADER -->
+
             <div class="header-actions">
 
-                <button class="favorite-button"
+
+                <!-- FAVORITOS -->
+
+                <button
+                    type="button"
+                    class="favorite-button"
                     id="favoriteButton"
-                    aria-label="Ver favoritos">
+                    aria-label="Ver favoritos"
+                    aria-pressed="false"
+                    title="Meus favoritos">
 
-                    <i class="bx bx-heart"></i>
+                    <i class="bx bx-heart"
+                        aria-hidden="true"></i>
 
-                    <span id="favoriteCount" hidden>0</span>
+                    <span id="favoriteCount" hidden>
+
+                        0
+
+                    </span>
 
                 </button>
 
-                <a href="#contato" class="contact-button">
+
+                <!-- CONTATO -->
+
+                <a href="#contato"
+                    class="contact-button">
 
                     Contato
 
-                    <i class="bx bx-up-arrow-alt"></i>
+                    <i class="bx bx-up-arrow-alt"
+                        aria-hidden="true"></i>
 
                 </a>
 
-                <button class="menu-toggle"
+
+                <!-- MENU MOBILE -->
+
+                <button
+                    type="button"
+                    class="menu-toggle"
                     id="menuToggle"
                     aria-expanded="false"
                     aria-controls="navbar"
                     aria-label="Abrir menu">
 
-                    <i class="bx bx-menu"></i>
+                    <i class="bx bx-menu"
+                        aria-hidden="true"></i>
 
                 </button>
 
@@ -158,15 +251,24 @@
 
     </header>
 
+
+    <!-- ========================================
+         CONTEÚDO PRINCIPAL
+    ========================================= -->
+
     <main>
 
-        <!-- ==================================
+
+        <!-- ========================================
              HERO
-        =================================== -->
+        ========================================= -->
 
         <section class="hero" id="inicio">
 
             <div class="container hero-container">
+
+
+                <!-- CONTEÚDO DO HERO -->
 
                 <div class="hero-content">
 
@@ -179,6 +281,7 @@
                     <h1>
 
                         A vida em<br>
+
                         tons de <em>arte.</em>
 
                     </h1>
@@ -190,17 +293,23 @@
 
                     </p>
 
+
+                    <!-- BOTÕES PRINCIPAIS -->
+
                     <div class="hero-actions">
 
-                        <a href="#colecao" class="btn-primary">
+                        <a href="#colecao"
+                            class="btn-primary">
 
                             Ver coleção
 
-                            <i class="bx bx-right-arrow-alt"></i>
+                            <i class="bx bx-right-arrow-alt"
+                                aria-hidden="true"></i>
 
                         </a>
 
-                        <a href="#encomendas" class="text-link">
+                        <a href="#encomendas"
+                            class="text-link">
 
                             Encomendar obra
 
@@ -208,36 +317,56 @@
 
                     </div>
 
+
+                    <!-- CONTROLES DO CARROSSEL -->
+
                     <div class="carousel-controls">
 
-                        <button id="previousSlide"
+                        <button
+                            type="button"
+                            id="previousSlide"
                             aria-label="Obra anterior">
 
-                            <i class="bx bx-left-arrow-alt"></i>
+                            <i class="bx bx-left-arrow-alt"
+                                aria-hidden="true"></i>
 
                         </button>
 
                         <div class="carousel-counter"
                             aria-live="polite">
 
-                            <span id="currentSlide">01</span>
+                            <span id="currentSlide">
+
+                                01
+
+                            </span>
 
                             <div class="counter-line"></div>
 
-                            <span id="totalSlides">03</span>
+                            <span id="totalSlides">
+
+                                03
+
+                            </span>
 
                         </div>
 
-                        <button id="nextSlide"
+                        <button
+                            type="button"
+                            id="nextSlide"
                             aria-label="Próxima obra">
 
-                            <i class="bx bx-right-arrow-alt"></i>
+                            <i class="bx bx-right-arrow-alt"
+                                aria-hidden="true"></i>
 
                         </button>
 
                     </div>
 
                 </div>
+
+
+                <!-- PINTURA EM DESTAQUE -->
 
                 <div class="hero-art">
 
@@ -253,130 +382,209 @@
 
         </section>
 
-        <!-- ==================================
-             COLEÇÃO
-        =================================== -->
+
+        <!-- ========================================
+             COLEÇÃO DE OBRAS
+        ========================================= -->
 
         <section class="collection section" id="colecao">
 
             <div class="container">
 
+
+                <!-- TÍTULO DA COLEÇÃO -->
+
                 <div class="section-heading">
 
-                    <h2>Obras em destaque</h2>
+                    <h2>
 
-                    <button class="text-link" id="showAll">
+                        Obras em destaque
+
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="text-link"
+                        id="showAll">
 
                         Ver todas
 
-                        <i class="bx bx-up-arrow-alt"></i>
+                        <i class="bx bx-up-arrow-alt"
+                            aria-hidden="true"></i>
 
                     </button>
 
                 </div>
 
+
                 <!-- ========================================
-     FILTROS RECOLHÍVEIS
-========================================= -->
+                     FILTROS RECOLHÍVEIS
+                ========================================= -->
 
-<details class="catalog-panel">
+                <details class="catalog-panel">
 
-    <summary>
+                    <summary>
 
-        <i class="bx bx-slider-alt"></i>
+                        <i class="bx bx-slider-alt"
+                            aria-hidden="true"></i>
 
-        Pesquisar e filtrar obras
+                        Pesquisar e filtrar obras
 
-    </summary>
+                    </summary>
 
-    <div
-        class="catalog-tools"
-        id="catalogTools"
-        hidden>
+                    <div
+                        class="catalog-tools"
+                        id="catalogTools"
+                        hidden>
 
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Pesquisar uma obra..."
-            aria-label="Pesquisar obras">
 
-        <select
-            id="categoryFilter"
-            aria-label="Filtrar categoria">
+                        <!-- PESQUISA -->
 
-            <option value="all">
-                Todas as categorias
-            </option>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Pesquisar uma obra..."
+                            aria-label="Pesquisar obras"
+                            autocomplete="off">
 
-            <option value="animais">
-                Animais
-            </option>
 
-            <option value="repinturas">
-                Repinturas
-            </option>
+                        <!-- CATEGORIAS -->
 
-            <option value="religioso">
-                Religioso
-            </option>
+                        <select
+                            id="categoryFilter"
+                            aria-label="Filtrar categoria">
 
-            <option value="personalizados">
-                Personalizados
-            </option>
+                            <option value="all">
 
-        </select>
+                                Todas as categorias
 
-        <select
-            id="sortProducts"
-            aria-label="Ordenar obras">
+                            </option>
 
-            <option value="default">
-                Destaques
-            </option>
+                            <option value="animais">
 
-            <option value="asc">
-                Menor preço
-            </option>
+                                Animais
 
-            <option value="desc">
-                Maior preço
-            </option>
+                            </option>
 
-        </select>
+                            <option value="repinturas">
 
-    </div>
+                                Repinturas
 
-</details>
+                            </option>
 
-                <div class="products-grid" id="productsGrid">
+                            <option value="religioso">
+
+                                Religioso
+
+                            </option>
+
+                            <option value="personalizados">
+
+                                Personalizados
+
+                            </option>
+
+                        </select>
+
+
+                        <!-- ORDENAÇÃO -->
+
+                        <select
+                            id="sortProducts"
+                            aria-label="Ordenar obras">
+
+                            <option value="default">
+
+                                Destaques
+
+                            </option>
+
+                            <option value="asc">
+
+                                Menor preço
+
+                            </option>
+
+                            <option value="desc">
+
+                                Maior preço
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </details>
+
+
+                <!-- ========================================
+                     PRODUTOS DINÂMICOS
+                     CARREGADOS PELO PRODUCTS.JS
+                ========================================= -->
+
+                <div
+                    class="products-grid"
+                    id="productsGrid">
 
                 </div>
 
-                <p id="emptyProducts" hidden>
+
+                <!-- RESULTADO VAZIO -->
+
+                <p
+                    id="emptyProducts"
+                    role="status"
+                    hidden>
 
                     Nenhuma obra encontrada.
 
                 </p>
 
+
+                <!-- AVISO SEM JAVASCRIPT -->
+
+                <noscript>
+
+                    <p>
+
+                        Ative o JavaScript do navegador
+                        para visualizar a coleção de obras.
+
+                    </p>
+
+                </noscript>
+
             </div>
 
         </section>
 
-        <!-- ==================================
-             ENCOMENDAS
-        =================================== -->
 
-        <section class="custom-order section" id="encomendas">
+        <!-- ========================================
+             ENCOMENDAS PERSONALIZADAS
+        ========================================= -->
+
+        <section
+            class="custom-order section"
+            id="encomendas">
 
             <div class="container split">
 
+
+                <!-- IMAGEM -->
+
                 <div class="section-image">
 
-                    <img src="img/hero/encomenda.png"
-                        alt="Pintura personalizada de um cachorro"
-                        loading="lazy">
+                    <img
+                        src="img/hero/encomenda.png"
+                        alt="Pintura artesanal personalizada de um cachorro"
+                        loading="lazy"
+                        decoding="async">
 
                 </div>
+
+
+                <!-- CONTEÚDO -->
 
                 <div class="section-content">
 
@@ -401,30 +609,49 @@
 
                     </p>
 
+
+                    <!-- ETAPAS DA ENCOMENDA -->
+
                     <ol class="steps">
 
                         <li>
+
                             <strong>01</strong>
+
                             Compartilhe sua ideia.
+
                         </li>
 
                         <li>
+
                             <strong>02</strong>
+
                             Escolha o tamanho e os detalhes.
+
                         </li>
 
                         <li>
+
                             <strong>03</strong>
-                            Acompanhe a criação da sua obra.
+
+                            Combine a produção e a entrega da sua obra.
+
                         </li>
 
                     </ol>
 
-                    <button class="btn-primary" id="openOrder">
+
+                    <!-- SOLICITAR ORÇAMENTO -->
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="openOrder">
 
                         Solicitar orçamento
 
-                        <i class="bx bx-right-arrow-alt"></i>
+                        <i class="bx bx-right-arrow-alt"
+                            aria-hidden="true"></i>
 
                     </button>
 
@@ -434,13 +661,17 @@
 
         </section>
 
-        <!-- ==================================
-             ARTISTA
-        =================================== -->
+
+        <!-- ========================================
+             SOBRE A ARTISTA
+        ========================================= -->
 
         <section class="artist section" id="artista">
 
             <div class="container split">
+
+
+                <!-- CONTEÚDO -->
 
                 <div class="section-content">
 
@@ -473,22 +704,31 @@
 
                     </p>
 
-                    <a href="https://www.instagram.com/fiaesartes"
+                    <a
+                        href="https://www.instagram.com/fiaesartes"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-link">
 
-                        Conheça o trabalho no Instagram ↗
+                        Conheça o trabalho no Instagram
+
+                        <i class="bx bx-up-arrow-alt"
+                            aria-hidden="true"></i>
 
                     </a>
 
                 </div>
 
+
+                <!-- IMAGEM -->
+
                 <div class="section-image">
 
-                    <img src="img/galeria/flores.jpeg"
-                        alt="Pintura artesanal de flores"
-                        loading="lazy">
+                    <img
+                        src="img/galeria/flores.jpeg"
+                        alt="Pintura artesanal de flores da Fiães Artes"
+                        loading="lazy"
+                        decoding="async">
 
                 </div>
 
@@ -496,30 +736,47 @@
 
         </section>
 
-        <!-- ==================================
+
+        <!-- ========================================
              GALERIA
-        =================================== -->
+        ========================================= -->
 
         <section class="gallery section" id="galeria">
 
             <div class="container">
 
+
+                <!-- TÍTULO -->
+
                 <div class="section-heading">
 
-                    <h2>Inspire-se</h2>
+                    <h2>
 
-                    <a href="https://www.instagram.com/fiaesartes"
+                        Inspire-se
+
+                    </h2>
+
+                    <a
+                        href="https://www.instagram.com/fiaesartes"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-link">
 
-                        @fiaesartes ↗
+                        @fiaesartes
+
+                        <i class="bx bx-up-arrow-alt"
+                            aria-hidden="true"></i>
 
                     </a>
 
                 </div>
 
-                <div class="gallery-grid" id="galleryGrid">
+
+                <!-- GALERIA DINÂMICA -->
+
+                <div
+                    class="gallery-grid"
+                    id="galleryGrid">
 
                 </div>
 
@@ -527,66 +784,153 @@
 
         </section>
 
-        <!-- ==================================
-             FAQ
-        =================================== -->
+
+        <!-- ========================================
+             PERGUNTAS FREQUENTES
+        ========================================= -->
 
         <section class="faq section" id="faq">
 
             <div class="container">
 
-                <span class="eyebrow">✦ Dúvidas frequentes</span>
+                <span class="eyebrow">
 
-                <h2>Antes de encomendar</h2>
+                    ✦ Dúvidas frequentes
+
+                </span>
+
+                <h2>
+
+                    Antes de <em>encomendar</em>
+
+                </h2>
+
+
+                <!-- PERGUNTA 01 -->
 
                 <details>
 
                     <summary>
-                        Posso encomendar uma pintura a partir de uma foto?
+
+                        Posso encomendar uma pintura
+                        a partir de uma foto?
+
                     </summary>
 
                     <p>
-                        Sim. Envie sua referência pelo WhatsApp
-                        para conversar sobre a composição da obra.
+
+                        Sim. Envie sua fotografia ou referência
+                        pelo WhatsApp para conversar sobre a
+                        composição e os detalhes da obra.
+
                     </p>
 
                 </details>
 
+
+                <!-- PERGUNTA 02 -->
+
                 <details>
 
                     <summary>
+
                         Quanto tempo demora uma encomenda?
+
                     </summary>
 
                     <p>
-                        O prazo depende do tamanho, da complexidade
-                        e da disponibilidade da artista.
+
+                        O prazo de produção depende do tamanho,
+                        da complexidade da pintura e da
+                        disponibilidade da artista.
+
                     </p>
 
                 </details>
 
+
+                <!-- PERGUNTA 03 -->
+
                 <details>
 
                     <summary>
+
                         Quais tamanhos estão disponíveis?
+
                     </summary>
 
                     <p>
+
                         Consulte as medidas das obras na coleção
-                        ou solicite um orçamento personalizado.
+                        ou solicite um orçamento para uma pintura
+                        com dimensões personalizadas.
+
                     </p>
 
                 </details>
 
+
+                <!-- PERGUNTA 04 -->
+
                 <details>
 
                     <summary>
+
                         Como funcionam o pagamento e a entrega?
+
                     </summary>
 
                     <p>
-                        As condições de pagamento, o frete e a
-                        entrega são combinados pelo WhatsApp.
+
+                        As condições de pagamento, os valores de
+                        frete e os detalhes da entrega são
+                        combinados diretamente pelo WhatsApp.
+
+                    </p>
+
+                </details>
+
+
+                <!-- PERGUNTA 05 -->
+
+                <details>
+
+                    <summary>
+
+                        Como faço para comprar uma obra?
+
+                    </summary>
+
+                    <p>
+
+                        Escolha uma pintura na coleção, abra seus
+                        detalhes e clique em "Tenho interesse".
+                        Você será direcionado ao WhatsApp para
+                        consultar a disponibilidade e combinar
+                        a compra.
+
+                    </p>
+
+                </details>
+
+
+                <!-- PERGUNTA 06 -->
+
+                <details>
+
+                    <summary>
+
+                        Como funcionam os favoritos?
+
+                    </summary>
+
+                    <p>
+
+                        Clique no coração das pinturas que
+                        deseja guardar. Suas escolhas ficarão
+                        salvas neste navegador e poderão ser
+                        consultadas pelo coração no menu superior.
+
                     </p>
 
                 </details>
@@ -595,15 +939,20 @@
 
         </section>
 
-        <!-- ==================================
+
+        <!-- ========================================
              CONTATO
-        =================================== -->
+        ========================================= -->
 
         <section class="contact section" id="contato">
 
             <div class="container">
 
-                <span class="eyebrow">✦ Vamos conversar?</span>
+                <span class="eyebrow">
+
+                    ✦ Vamos conversar?
+
+                </span>
 
                 <h2>
 
@@ -612,12 +961,14 @@
 
                 </h2>
 
-                <a href="https://wa.me/5521977617782"
+                <a
+                    href="https://wa.me/5521977617782?text=Ol%C3%A1!%20Conheci%20a%20Fi%C3%A3es%20Artes%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn-primary">
 
-                    <i class="bx bxl-whatsapp"></i>
+                    <i class="bx bxl-whatsapp"
+                        aria-hidden="true"></i>
 
                     Conversar pelo WhatsApp
 
@@ -629,37 +980,64 @@
 
     </main>
 
-    <!-- ==================================
+
+    <!-- ========================================
          FOOTER
-    =================================== -->
+    ========================================= -->
 
     <footer class="footer">
 
         <div class="container footer-content">
 
-            <img src="img/logo.png"
-                alt="Fiães Artes"
-                loading="lazy">
 
-            <p>© 2026 Fiães Artes. Todos os direitos reservados.</p>
+            <!-- LOGO DO RODAPÉ -->
+
+            <a href="#inicio"
+                aria-label="Voltar ao início">
+
+                <img
+                    src="img/logo.png"
+                    alt="Fiães Artes"
+                    loading="lazy">
+
+            </a>
+
+
+            <!-- DIREITOS AUTORAIS -->
+
+            <p>
+
+                © 2026 Fiães Artes.
+                Todos os direitos reservados.
+
+            </p>
+
+
+            <!-- REDES SOCIAIS -->
 
             <div class="social-links">
 
-                <a href="https://www.instagram.com/fiaesartes"
+                <a
+                    href="https://www.instagram.com/fiaesartes"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Instagram">
+                    aria-label="Instagram"
+                    title="Instagram">
 
-                    <i class="bx bxl-instagram"></i>
+                    <i class="bx bxl-instagram"
+                        aria-hidden="true"></i>
 
                 </a>
 
-                <a href="https://wa.me/5521977617782"
+                <a
+                    href="https://wa.me/5521977617782"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="WhatsApp">
+                    aria-label="WhatsApp"
+                    title="WhatsApp">
 
-                    <i class="bx bxl-whatsapp"></i>
+                    <i class="bx bxl-whatsapp"
+                        aria-hidden="true"></i>
 
                 </a>
 
@@ -669,22 +1047,55 @@
 
     </footer>
 
-    <!-- MODAL DAS OBRAS -->
 
-    <dialog id="artModal" aria-labelledby="modalTitle">
+    <!-- ========================================
+         MODAL DE VISUALIZAÇÃO DAS OBRAS
+    ========================================= -->
 
-        <button class="close-modal" aria-label="Fechar">×</button>
+    <dialog
+        id="artModal"
+        aria-labelledby="modalTitle">
 
-        <img id="modalImage" alt="">
+
+        <!-- FECHAR -->
+
+        <button
+            type="button"
+            class="close-modal"
+            aria-label="Fechar">
+
+            ×
+
+        </button>
+
+
+        <!-- IMAGEM DA OBRA -->
+
+        <img
+            id="modalImage"
+            alt="">
+
+
+        <!-- NOME DA OBRA -->
 
         <h3 id="modalTitle"></h3>
 
+
+        <!-- DESCRIÇÃO E PREÇO -->
+
         <p id="modalDescription"></p>
 
-        <a id="modalWhatsApp"
+
+        <!-- BOTÃO DE INTERESSE -->
+
+        <a
+            id="modalWhatsApp"
             class="btn-primary"
             target="_blank"
             rel="noopener noreferrer">
+
+            <i class="bx bxl-whatsapp"
+                aria-hidden="true"></i>
 
             Tenho interesse
 
@@ -692,51 +1103,122 @@
 
     </dialog>
 
-    <!-- MODAL DE ENCOMENDAS -->
 
-    <dialog id="orderModal" aria-labelledby="orderTitle">
+    <!-- ========================================
+         MODAL DE ENCOMENDAS
+    ========================================= -->
 
-        <button class="close-modal" aria-label="Fechar">×</button>
+    <dialog
+        id="orderModal"
+        aria-labelledby="orderTitle">
 
-        <h3 id="orderTitle">Sua encomenda</h3>
+
+        <!-- FECHAR -->
+
+        <button
+            type="button"
+            class="close-modal"
+            aria-label="Fechar">
+
+            ×
+
+        </button>
+
+
+        <!-- TÍTULO -->
+
+        <h3 id="orderTitle">
+
+            Sua encomenda
+
+        </h3>
+
+        <p>
+
+            Conte um pouco sobre a pintura que você deseja.
+            Vamos continuar a conversa pelo WhatsApp.
+
+        </p>
+
+
+        <!-- FORMULÁRIO -->
 
         <form id="orderForm">
 
-            <label>
+
+            <!-- NOME -->
+
+            <label for="orderName">
 
                 Seu nome
 
-                <input name="nome" required maxlength="80">
+                <input
+                    type="text"
+                    id="orderName"
+                    name="nome"
+                    placeholder="Digite seu nome"
+                    autocomplete="name"
+                    maxlength="80"
+                    required>
 
             </label>
 
-            <label>
+
+            <!-- TAMANHO -->
+
+            <label for="orderSize">
 
                 Tamanho desejado
 
-                <input name="tamanho"
-                    placeholder="Ex. 30 × 40 cm">
+                <input
+                    type="text"
+                    id="orderSize"
+                    name="tamanho"
+                    placeholder="Ex. 30 × 40 cm"
+                    maxlength="80">
 
             </label>
 
-            <label>
+
+            <!-- DESCRIÇÃO -->
+
+            <label for="orderIdea">
 
                 Conte sua ideia
 
-                <textarea name="ideia" required
-                    maxlength="1000"></textarea>
+                <textarea
+                    id="orderIdea"
+                    name="ideia"
+                    placeholder="Descreva a pintura que você gostaria de encomendar..."
+                    rows="4"
+                    maxlength="1000"
+                    required></textarea>
 
             </label>
 
-            <label>
+
+            <!-- PRAZO -->
+
+            <label for="orderDeadline">
 
                 Prazo desejado
 
-                <input name="prazo" type="date">
+                <input
+                    type="date"
+                    id="orderDeadline"
+                    name="prazo">
 
             </label>
 
-            <button class="btn-primary" type="submit">
+
+            <!-- ENVIAR -->
+
+            <button
+                type="submit"
+                class="btn-primary">
+
+                <i class="bx bxl-whatsapp"
+                    aria-hidden="true"></i>
 
                 Continuar no WhatsApp
 
@@ -746,13 +1228,16 @@
 
     </dialog>
 
-    <!-- JAVASCRIPT -->
 
-    <script src="js/main.js?v=2.1"></script>
+    <!-- ========================================
+         JAVASCRIPT - FIÃES ARTES V2.3
+    ========================================= -->
 
-    <script src="js/carousel.js?v=2.1"></script>
+    <script src="js/main.js?v=2.3"></script>
 
-    <script src="js/products.js?v=2.1.1"></script>
+    <script src="js/carousel.js?v=2.3"></script>
+
+    <script src="js/products.js?v=2.3"></script>
 
 </body>
 
