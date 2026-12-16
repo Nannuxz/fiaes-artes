@@ -1,51 +1,197 @@
-//========================================
-// BOTÃO "TENHO INTERESSE"
-//========================================
+// ========================================
+// HEADER
+// ========================================
 
-const interestButtons = document.querySelectorAll(".interest-btn");
+const header = document.getElementById("header");
 
-interestButtons.forEach(button => {
+const navbar = document.getElementById("navbar");
 
-    button.addEventListener("click", () => {
+const menuToggle = document.getElementById("menuToggle");
 
-        const artwork = button.dataset.title;
+const navLinks = document.querySelectorAll(".nav-link");
 
-        const phone = "5521977617782"; // Número da Maria
+const phone = "5521977617782";
 
-        const message =
-            `Olá! Vi a obra "${artwork}" no site da Fiães Artes e gostaria de mais informações.`;
+function updateHeader() {
 
-        window.open(
-            `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
-            "_blank"
+    header.classList.toggle(
+        "scrolled",
+        window.scrollY > 40
+    );
+
+    let current = "inicio";
+
+    navLinks.forEach(link => {
+
+        const section = document.querySelector(
+            link.getAttribute("href")
+        );
+
+        if (section && section.getBoundingClientRect().top <= 160) {
+
+            current = section.id;
+
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${current}`
         );
 
     });
 
+}
+
+window.addEventListener("scroll", updateHeader, {
+    passive: true
 });
 
-//========================================
-// HEADER AO ROLAR
-//========================================
+updateHeader();
 
-const header = document.querySelector(".header");
 
-window.addEventListener("scroll", () => {
+// ========================================
+// MENU MOBILE
+// ========================================
 
-    if(window.scrollY > 50){
+function setMenu(open) {
 
-        header.style.background = "#ffffff";
+    navbar.classList.toggle("open", open);
 
-        header.style.boxShadow = "0 10px 25px rgba(0,0,0,.08)";
+    menuToggle.setAttribute("aria-expanded", String(open));
 
-    }else{
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Fechar menu" : "Abrir menu"
+    );
 
-        header.style.background = "transparent";
+    menuToggle.innerHTML = open
+        ? '<i class="bx bx-x"></i>'
+        : '<i class="bx bx-menu"></i>';
 
-        header.style.boxShadow = "none";
+}
+
+menuToggle.addEventListener("click", () => {
+
+    setMenu(!navbar.classList.contains("open"));
+
+});
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", () => setMenu(false));
+
+});
+
+document.addEventListener("click", event => {
+
+    if (!header.contains(event.target)) {
+
+        setMenu(false);
 
     }
 
 });
 
-console.log("JavaScript carregado!");
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        setMenu(false);
+
+    }
+
+});
+
+
+// ========================================
+// ANIMAÇÕES DE ROLAGEM
+// ========================================
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.05
+    });
+
+    document.querySelectorAll(
+        ".section-heading, .section-content, .section-image, .faq details"
+    ).forEach(element => {
+
+        element.classList.add("reveal");
+
+        observer.observe(element);
+
+    });
+
+}
+
+
+// ========================================
+// MODAIS
+// ========================================
+
+document.querySelectorAll(".close-modal").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.closest("dialog").close();
+
+    });
+
+});
+
+
+// ========================================
+// ENCOMENDAS
+// ========================================
+
+const orderModal = document.getElementById("orderModal");
+
+const orderForm = document.getElementById("orderForm");
+
+document.getElementById("openOrder").addEventListener("click", () => {
+
+    orderModal.showModal();
+
+});
+
+orderForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const data = new FormData(orderForm);
+
+    const message = [
+        "Olá! Gostaria de solicitar um orçamento.",
+        "",
+        `Nome: ${data.get("nome")}`,
+        `Tamanho: ${data.get("tamanho") || "A definir"}`,
+        `Ideia: ${data.get("ideia")}`,
+        `Prazo: ${data.get("prazo") || "A combinar"}`
+    ].join("\n");
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+});
