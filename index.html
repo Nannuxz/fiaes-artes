@@ -4,625 +4,697 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Fiães Artes | A vida em tons de arte</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="apple-touch-icon" href="img/favicon.png?v=2">
 
-    <!-- iPhone / Safari -->
-    <meta name="theme-color" content="#F7F2EB">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Fiães Artes">
+    <!-- SEO -->
 
-    <meta name="description" content="Na Fiães Artes, você encontra pinturas artesanais, quadros pintados à mão e obras personalizadas. A vida em tons de arte.">
+    <meta name="description"
+        content="Pinturas artesanais, obras exclusivas e encomendas personalizadas. Conheça a Fiães Artes.">
+
+    <meta name="theme-color" content="#FAF7F0">
 
     <link rel="canonical" href="https://fiãesartes.com.br/">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Fiães Artes | A vida em tons de arte">
-    <meta property="og:description" content="Pinturas artesanais, quadros pintados à mão e obras personalizadas. Conheça a Fiães Artes.">
-    <meta property="og:url" content="https://fiãesartes.com.br/">
-    <meta property="og:image" content="https://fiãesartes.com.br/img/logo.png">
-    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title"
+        content="Fiães Artes | A vida em tons de arte">
 
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <meta property="og:description"
+        content="Pinturas feitas à mão para guardar histórias e dar vida ao seu espaço.">
+
+    <meta property="og:image"
+        content="https://fiãesartes.com.br/img/logo.png">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:url"
+        content="https://fiãesartes.com.br/">
+
+    <!-- FAVICON -->
+
+    <link rel="icon" href="img/favicon.png">
+
+    <link rel="apple-touch-icon" href="img/logo.png">
+
+    <!-- FONTES -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- ÍCONES -->
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
 
 </head>
 
-<body id="top">
+<body>
 
-<!-- ======================================== -->
-<!-- HEADER -->
-<!-- ======================================== -->
+    <!-- ==================================
+         HEADER
+    =================================== -->
 
-<header class="header">
+    <header class="header" id="header">
 
-    <div class="container">
+        <div class="container header-container">
 
-        <a href="#top" class="logo">
+            <a href="#inicio" class="logo">
 
-            <img src="img/logo.png" alt="Fiães Artes">
+                <img src="img/logo.png"
+                    alt="Fiães Artes">
+
+            </a>
+
+            <nav class="navbar" id="navbar"
+                aria-label="Navegação principal">
+
+                <a href="#inicio" class="nav-link active">
+                    Início
+                </a>
+
+                <a href="#colecao" class="nav-link">
+                    Coleção
+                </a>
+
+                <a href="#encomendas" class="nav-link">
+                    Encomendas
+                </a>
+
+                <a href="#artista" class="nav-link">
+                    A artista
+                </a>
+
+                <a href="#contato" class="nav-link mobile-contact">
+                    Contato
+                </a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="favorite-button"
+                    id="favoriteButton"
+                    aria-label="Ver favoritos">
+
+                    <i class="bx bx-heart"></i>
+
+                    <span id="favoriteCount" hidden>0</span>
+
+                </button>
+
+                <a href="#contato" class="contact-button">
+
+                    Contato
+
+                    <i class="bx bx-up-arrow-alt"></i>
+
+                </a>
+
+                <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-expanded="false"
+                    aria-controls="navbar"
+                    aria-label="Abrir menu">
+
+                    <i class="bx bx-menu"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- ==================================
+             HERO
+        =================================== -->
+
+        <section class="hero" id="inicio">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+
+                        ✦ Pinturas artesanais
+
+                    </span>
+
+                    <h1>
+
+                        A vida em<br>
+                        tons de <em>arte.</em>
+
+                    </h1>
+
+                    <p>
+
+                        Pinturas feitas à mão para guardar
+                        histórias e dar vida ao seu espaço.
+
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#colecao" class="btn-primary">
+
+                            Ver coleção
+
+                            <i class="bx bx-right-arrow-alt"></i>
+
+                        </a>
+
+                        <a href="#encomendas" class="text-link">
+
+                            Encomendar obra
+
+                        </a>
+
+                    </div>
+
+                    <div class="carousel-controls">
+
+                        <button id="previousSlide"
+                            aria-label="Obra anterior">
+
+                            <i class="bx bx-left-arrow-alt"></i>
+
+                        </button>
+
+                        <div class="carousel-counter"
+                            aria-live="polite">
+
+                            <span id="currentSlide">01</span>
+
+                            <div class="counter-line"></div>
+
+                            <span id="totalSlides">03</span>
+
+                        </div>
+
+                        <button id="nextSlide"
+                            aria-label="Próxima obra">
+
+                            <i class="bx bx-right-arrow-alt"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-art">
+
+                    <img
+                        id="heroImage"
+                        src="img/produtos/tigre.png"
+                        alt="A fera, pintura artesanal de um tigre"
+                        fetchpriority="high">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             COLEÇÃO
+        =================================== -->
+
+        <section class="collection section" id="colecao">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Obras em destaque</h2>
+
+                    <button class="text-link" id="showAll">
+
+                        Ver todas
+
+                        <i class="bx bx-up-arrow-alt"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="catalog-tools" id="catalogTools" hidden>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Pesquisar uma obra..."
+                        aria-label="Pesquisar obras">
+
+                    <select id="categoryFilter"
+                        aria-label="Filtrar categoria">
+
+                        <option value="all">Todas as categorias</option>
+                        <option value="animais">Animais</option>
+                        <option value="repinturas">Repinturas</option>
+                        <option value="religioso">Religioso</option>
+                        <option value="personalizados">Personalizados</option>
+
+                    </select>
+
+                    <select id="sortProducts"
+                        aria-label="Ordenar obras">
+
+                        <option value="default">Destaques</option>
+                        <option value="asc">Menor preço</option>
+                        <option value="desc">Maior preço</option>
+
+                    </select>
+
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+
+                </div>
+
+                <p id="emptyProducts" hidden>
+
+                    Nenhuma obra encontrada.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             ENCOMENDAS
+        =================================== -->
+
+        <section class="custom-order section" id="encomendas">
+
+            <div class="container split">
+
+                <div class="section-image">
+
+                    <img src="img/hero/encomenda.png"
+                        alt="Pintura personalizada de um cachorro"
+                        loading="lazy">
+
+                </div>
+
+                <div class="section-content">
+
+                    <span class="eyebrow">
+
+                        ✦ Feito para você
+
+                    </span>
+
+                    <h2>
+
+                        Sua história em uma
+                        <em>obra de arte.</em>
+
+                    </h2>
+
+                    <p>
+
+                        Uma fotografia, uma lembrança ou uma
+                        ideia especial pode se transformar em
+                        uma pintura feita exclusivamente para você.
+
+                    </p>
+
+                    <ol class="steps">
+
+                        <li>
+                            <strong>01</strong>
+                            Compartilhe sua ideia.
+                        </li>
+
+                        <li>
+                            <strong>02</strong>
+                            Escolha o tamanho e os detalhes.
+                        </li>
+
+                        <li>
+                            <strong>03</strong>
+                            Acompanhe a criação da sua obra.
+                        </li>
+
+                    </ol>
+
+                    <button class="btn-primary" id="openOrder">
+
+                        Solicitar orçamento
+
+                        <i class="bx bx-right-arrow-alt"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             ARTISTA
+        =================================== -->
+
+        <section class="artist section" id="artista">
+
+            <div class="container split">
+
+                <div class="section-content">
+
+                    <span class="eyebrow">
+
+                        ✦ A artista
+
+                    </span>
+
+                    <h2>
+
+                        Por trás de cada
+                        <em>pincelada.</em>
+
+                    </h2>
+
+                    <p>
+
+                        Na Fiães Artes, cada pintura começa
+                        com uma ideia e ganha forma pelas mãos
+                        da artista, entre cores, texturas e detalhes.
+
+                    </p>
+
+                    <p>
+
+                        De retratos de animais a releituras de
+                        obras conhecidas, cada tela recebe um
+                        olhar particular.
+
+                    </p>
+
+                    <a href="https://www.instagram.com/fiaesartes"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link">
+
+                        Conheça o trabalho no Instagram ↗
+
+                    </a>
+
+                </div>
+
+                <div class="section-image">
+
+                    <img src="img/galeria/flores.jpeg"
+                        alt="Pintura artesanal de flores"
+                        loading="lazy">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             GALERIA
+        =================================== -->
+
+        <section class="gallery section" id="galeria">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Inspire-se</h2>
+
+                    <a href="https://www.instagram.com/fiaesartes"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-link">
+
+                        @fiaesartes ↗
+
+                    </a>
+
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             FAQ
+        =================================== -->
+
+        <section class="faq section" id="faq">
+
+            <div class="container">
+
+                <span class="eyebrow">✦ Dúvidas frequentes</span>
+
+                <h2>Antes de encomendar</h2>
+
+                <details>
+
+                    <summary>
+                        Posso encomendar uma pintura a partir de uma foto?
+                    </summary>
+
+                    <p>
+                        Sim. Envie sua referência pelo WhatsApp
+                        para conversar sobre a composição da obra.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Quanto tempo demora uma encomenda?
+                    </summary>
+
+                    <p>
+                        O prazo depende do tamanho, da complexidade
+                        e da disponibilidade da artista.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Quais tamanhos estão disponíveis?
+                    </summary>
+
+                    <p>
+                        Consulte as medidas das obras na coleção
+                        ou solicite um orçamento personalizado.
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>
+                        Como funcionam o pagamento e a entrega?
+                    </summary>
+
+                    <p>
+                        As condições de pagamento, o frete e a
+                        entrega são combinados pelo WhatsApp.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             CONTATO
+        =================================== -->
+
+        <section class="contact section" id="contato">
+
+            <div class="container">
+
+                <span class="eyebrow">✦ Vamos conversar?</span>
+
+                <h2>
+
+                    Vamos criar algo
+                    <em>especial?</em>
+
+                </h2>
+
+                <a href="https://wa.me/5521977617782"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary">
+
+                    <i class="bx bxl-whatsapp"></i>
+
+                    Conversar pelo WhatsApp
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <img src="img/logo.png"
+                alt="Fiães Artes"
+                loading="lazy">
+
+            <p>© 2026 Fiães Artes. Todos os direitos reservados.</p>
+
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/fiaesartes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+
+                    <i class="bx bxl-instagram"></i>
+
+                </a>
+
+                <a href="https://wa.me/5521977617782"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp">
+
+                    <i class="bx bxl-whatsapp"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- MODAL DAS OBRAS -->
+
+    <dialog id="artModal" aria-labelledby="modalTitle">
+
+        <button class="close-modal" aria-label="Fechar">×</button>
+
+        <img id="modalImage" alt="">
+
+        <h3 id="modalTitle"></h3>
+
+        <p id="modalDescription"></p>
+
+        <a id="modalWhatsApp"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Tenho interesse
 
         </a>
 
-        <nav class="navbar">
+    </dialog>
 
-            <ul>
+    <!-- MODAL DE ENCOMENDAS -->
 
-                <li><a href="#">Início</a></li>
+    <dialog id="orderModal" aria-labelledby="orderTitle">
 
-                <li><a href="#categorias">Categorias</a></li>
+        <button class="close-modal" aria-label="Fechar">×</button>
 
-                <li><a href="#produtos">Loja</a></li>
+        <h3 id="orderTitle">Sua encomenda</h3>
 
-                <li><a href="#sobre">Encomendas</a></li>
+        <form id="orderForm">
 
-                <li><a href="#contato">Contato</a></li>
+            <label>
 
-            </ul>
+                Seu nome
 
-        </nav>
+                <input name="nome" required maxlength="80">
 
-       <div class="header-icons">
+            </label>
 
-    <div class="header-icons">
+            <label>
 
-    <a
-        href="https://www.instagram.com/fiaesartes"
-        target="_blank"
-        class="icon-btn"
-        aria-label="Instagram">
+                Tamanho desejado
 
-        <i class='bx bxl-instagram'></i>
+                <input name="tamanho"
+                    placeholder="Ex. 30 × 40 cm">
 
-    </a>
+            </label>
 
-    <a
-        href="https://wa.me/5521977617782"
-        target="_blank"
-        class="icon-btn"
-        aria-label="WhatsApp">
+            <label>
 
-        <i class='bx bxl-whatsapp'></i>
+                Conte sua ideia
 
-    </a>
+                <textarea name="ideia" required
+                    maxlength="1000"></textarea>
 
-</div>
+            </label>
 
-</div>
+            <label>
 
-    </div>
+                Prazo desejado
 
-</header>
+                <input name="prazo" type="date">
 
-<!-- ======================================== -->
-<!-- HERO -->
-<!-- ======================================== -->
+            </label>
 
-<section class="hero">
+            <button class="btn-primary" type="submit">
 
-    <div class="container hero-grid">
+                Continuar no WhatsApp
 
-        <div class="hero-text">
+            </button>
 
-            <span class="hero-tag">
+        </form>
 
-                ✦ Pinturas artesanais
+    </dialog>
 
-            </span>
+    <!-- JAVASCRIPT -->
 
-            <h1>
-
-                A vida em tons de arte.
-
-            </h1>
-
-            <p>
-
-                Cada pintura é produzida manualmente,
-                com materiais de alta qualidade,
-                criando obras únicas para decorar,
-                presentear e eternizar momentos.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#produtos" class="btn btn-primary">
-
-                    Ver Coleção
-
-                </a>
-
-                <a href="#sobre" class="btn btn-outline">
-
-                    Encomendar Pintura
-
-                </a>
-
-            </div>
-
-        </div>
-
-        
-
-    </div>
-
-</section>
-
-<!-- ======================================== -->
-<!-- CATEGORIAS -->
-<!-- ======================================== -->
-
-<section id="categorias">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>Categorias</span>
-
-            <h2>
-
-                Encontre o estilo ideal
-
-            </h2>
-
-        </div>
-
-        <div class="categories">
-
-            <div class="category">
-
-                <img src="img/categorias/noiteestrelada.png">
-
-                <h3>Repinturas</h3>
-
-            </div>
-
-            
-            <div class="category">
-
-                <img src="img/categorias/bolsa da mae.png">
-
-                <h3>Religioso</h3>
-
-            </div>
-
-            <div class="category">
-
-                <img src="img/categorias/encomenda.png">
-
-                <h3>Personalizados</h3>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ======================================== -->
-<!-- PRODUTOS -->
-<!-- ======================================== -->
-
-<section id="produtos">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>Loja</span>
-
-            <h2>
-
-                Obras em destaque
-
-            </h2>
-
-        </div>
-
-        <div class="products">
-
-            <article class="product-card">
-
-                <img src="img/produtos/mike.png" alt="King of Pop">
-
-                <div class="product-info">
-
-                    <h3>King of Pop</h3>
-
-                    <p>Feito com Tinta Acrílica</p>
-
-                    <p class="product-size">Tamanho: 30 × 40 cm</p>
-
-                    <span class="price">R$ 300,00</span>
-
-                    <button
-                        class="btn btn-primary interest-btn"
-                        data-title="King of Pop">
-
-                        Tenho Interesse
-
-                    </button>
-
-                </div>
-
-            </article>
-
-            <article class="product-card">
-
-                <img src="img/produtos/miranha.png" alt="Teias Sobre Telas">
-
-                <div class="product-info">
-
-                    <h3>Teias Sobre Telas</h3>
-
-                    <p>Feito com Tinta Acrílica</p>
-
-                    <p class="product-size">Tamanho: 30 × 40 cm</p>
-
-                    <span class="price">R$ 300,00</span>
-
-                    <button
-                        class="btn btn-primary interest-btn"
-                        data-title="Teias Sobre Telas">
-
-                        Tenho Interesse
-
-                    </button>
-
-                </div>
-
-            </article>
-
-            <article class="product-card">
-
-                <img src="img/produtos/tigre.png" alt="A fera">
-
-                <div class="product-info">
-
-                    <h3>A fera</h3>
-
-                    <p>Feito com Tinta Acrílica</p>
-
-                    <p class="product-size">Tamanho: 27 × 35 cm</p>
-
-                    <span class="price">R$ 270,00</span>
-
-                    <button
-                        class="btn btn-primary interest-btn"
-                        data-title="A fera">
-
-                        Tenho Interesse
-
-                    </button>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- ======================================== -->
-<!-- BANNER DE ENCOMENDAS -->
-<!-- ======================================== -->
-
-<section id="sobre" class="custom-order">
-
-    <div class="container custom-grid">
-
-        <div class="custom-image">
-
-            <img src="img/hero/encomenda.png" alt="Pintura Personalizada">
-
-        </div>
-
-        <div class="custom-content">
-
-            <span class="section-subtitle">
-
-                Pinturas Personalizadas
-
-            </span>
-
-            <h2>
-
-                Transforme sua lembrança
-                em uma obra de arte.
-
-            </h2>
-
-            <p>
-
-                Encomende pinturas exclusivas feitas a partir de fotos,
-                ideias ou referências. Cada obra é produzida manualmente,
-                respeitando cada detalhe para entregar algo verdadeiramente único.
-
-            </p>
-
-            <a href="https://wa.me/5521977617782?text=Olá!%20Visitei%20o%20site%20da%20Fiães%20Artes%20e%20gostaria%20de%20mais%20informações." class="btn btn-primary">
-
-                Encomendar Personalizado
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ======================================== -->
-<!-- BENEFÍCIOS -->
-<!-- ======================================== -->
-
-<section id="benefits">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>Diferenciais</span>
-
-            <h2>Por que escolher a Fiães Artes?</h2>
-
-        </div>
-
-        <div class="benefits-grid">
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-
-                    🎨
-
-                </div>
-
-                <h3>100% Artesanal</h3>
-
-                <p>
-
-                    Cada pintura é produzida manualmente,
-                    tornando cada peça exclusiva.
-
-                </p>
-
-            </div>
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-
-                    🖌
-
-                </div>
-
-                <h3>Materiais Premium</h3>
-
-                <p>
-
-                    Utilizamos telas e tintas de alta qualidade
-                    para maior durabilidade.
-
-                </p>
-
-            </div>
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-
-                    📦
-
-                </div>
-
-                <h3>Envio Seguro</h3>
-
-                <p>
-
-                    Embalagem reforçada para proteger
-                    sua obra durante todo o transporte.
-
-                </p>
-
-            </div>
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-
-                    ❤
-
-                </div>
-
-                <h3>Feito com Amor</h3>
-
-                <p>
-
-                    Cada pincelada recebe atenção aos
-                    mínimos detalhes.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ======================================== -->
-<!-- GALERIA -->
-<!-- ======================================== -->
-
-<section id="gallery">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>Galeria</span>
-
-            <h2>Inspire-se</h2>
-
-        </div>
-
-        <div class="gallery-grid">
-
-            <img src="img/galeria/zootopia.jpeg" alt="">
-
-            <img src="img/galeria/dalmata.jpeg" alt="">
-
-            <img src="img/galeria/gato.jpeg" alt="">
-
-            <img src="img/galeria/tucano.jpeg" alt="">
-
-            <img src="img/galeria/senna.jpeg" alt="">
-
-            <img src="img/galeria/jack.jpeg" alt="">
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================== -->
-<!-- CONTATO -->
-<!-- ======================================== -->
-
-<section id="contato">
-
-    <div class="container">
-
-        <div class="section-title">
-
-            <span>Contato</span>
-
-            <h2>Vamos conversar?</h2>
-
-            <p class="contact-description">
-
-                Ficou interessado em uma obra ou deseja solicitar uma pintura personalizada?
-                Entre em contato pelo WhatsApp. Será um prazer atender você.
-
-            </p>
-
-        </div>
-
-        <div class="contact-buttons">
-
-            <a
-                href="https://wa.me/5521977617782?text=Olá!%20Visitei%20o%20site%20da%20Fiães%20Artes%20e%20gostaria%20de%20mais%20informações."
-                target="_blank"
-                class="btn btn-primary">
-
-                💬 Conversar no WhatsApp
-
-            </a>
-
-            <a
-                href="https://www.instagram.com/fiaesartes"
-                target="_blank"
-                class="btn btn-outline">
-
-                📷 Visitar Instagram
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ======================================== -->
-<!-- FOOTER -->
-<!-- ======================================== -->
-
-<footer>
-
-    <div class="container footer-grid">
-
-        <div>
-
-            <img src="img/logo.png" class="footer-logo">
-
-            <p>
-
-                A vida em tons de arte.
-
-            </p>
-
-        </div>
-
-        <div>
-
-            <h3>Links</h3>
-
-            <ul>
-
-                <li><a href="#top">Início</a></li>
-
-                <li><a href="#categorias">Categorias</a></li>
-
-                <li><a href="#produtos">Galeria</a></li>
-
-                <li><a href="#sobre">Encomendas</a></li>
-
-                <li><a href="https://wa.me/5521977617782">Contato</a></li>
-
-            </ul>
-
-        </div>
-
-        <div>
-
-            <h3>Redes Sociais</h3>
-
-            <ul>
-
-                <li><a href="#">Instagram</a></li>
-
-                <li><a href="https://wa.me/5521977617782?text=Olá!%20Visitei%20o%20site%20da%20Fiães%20Artes%20e%20gostaria%20de%20mais%20informações.">WhatsApp</a></li>
-
-            
-
-            </ul>
-
-        </div>
-
-    </div>
-
-    <div class="copyright">
-
-        © 2026 Fiães Artes • Todos os direitos reservados.
-
-    </div>
-
-</footer>
-
-<script src="js/main.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/products.js"></script>
 
 </body>
 
