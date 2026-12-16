@@ -1,5 +1,11 @@
 // ========================================
-// CADASTRO DE OBRAS
+// FIÃES ARTES V2.1
+// CATÁLOGO E FAVORITOS
+// ========================================
+
+
+// ========================================
+// CADASTRO DE PRODUTOS
 // ========================================
 
 const products = [
@@ -110,11 +116,27 @@ const favoriteButton = document.getElementById("favoriteButton");
 
 const emptyProducts = document.getElementById("emptyProducts");
 
+const collection = document.getElementById("colecao");
+
+const collectionTitle = collection.querySelector("h2");
+
+const artModal = document.getElementById("artModal");
+
+
+// ========================================
+// ESTADO DO CATÁLOGO
+// ========================================
+
 let expanded = false;
 
 let favoritesOnly = false;
 
 let favorites = [];
+
+
+// ========================================
+// RECUPERAR FAVORITOS
+// ========================================
 
 try {
 
@@ -124,8 +146,10 @@ try {
 
     if (Array.isArray(saved)) {
 
-        favorites = saved.filter(id =>
+        favorites = [...new Set(saved)].filter(id =>
+
             products.some(product => product.id === id)
+
         );
 
     }
@@ -138,7 +162,7 @@ try {
 
 
 // ========================================
-// FORMATAÇÃO
+// FORMATAR PREÇO
 // ========================================
 
 function formatPrice(price) {
@@ -158,30 +182,83 @@ function formatPrice(price) {
 
 }
 
+
+// ========================================
+// NORMALIZAR PESQUISA
+// ========================================
+
 function normalizeText(value) {
 
-    return value.toLowerCase()
+    return value
+        .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
 
 }
 
 
 // ========================================
-// RENDERIZAÇÃO
+// ATUALIZAR CONTADOR DE FAVORITOS
+// ========================================
+
+function updateFavoritesUI() {
+
+    favoriteCount.textContent = favorites.length;
+
+    favoriteCount.hidden = favorites.length === 0;
+
+    favoriteButton.setAttribute(
+        "aria-pressed",
+        String(favoritesOnly)
+    );
+
+    favoriteButton.setAttribute(
+        "aria-label",
+        favoritesOnly
+            ? "Voltar à coleção"
+            : `Ver favoritos (${favorites.length})`
+    );
+
+    const icon = favoriteButton.querySelector("i");
+
+    if (icon) {
+
+        icon.className = favoritesOnly
+            ? "bx bxs-heart"
+            : "bx bx-heart";
+
+    }
+
+    favoriteButton.classList.toggle(
+        "active",
+        favoritesOnly
+    );
+
+}
+
+
+// ========================================
+// RENDERIZAR CATÁLOGO
 // ========================================
 
 function renderProducts() {
 
     let filtered = [...products];
 
+    // FAVORITOS
+
     if (favoritesOnly) {
 
         filtered = filtered.filter(product =>
+
             favorites.includes(product.id)
+
         );
 
     }
+
+    // DESTAQUES
 
     if (!expanded && !favoritesOnly) {
 
@@ -189,27 +266,48 @@ function renderProducts() {
 
     }
 
-    if (expanded) {
+    // FILTROS
+
+    if (expanded && !favoritesOnly) {
 
         const search = normalizeText(searchInput.value);
 
-        filtered = filtered.filter(product =>
-            normalizeText(product.name).includes(search)
-        );
+        filtered = filtered.filter(product => {
+
+            const name = normalizeText(product.name);
+
+            const description = normalizeText(
+                product.description
+            );
+
+            return (
+                name.includes(search) ||
+                description.includes(search)
+            );
+
+        });
 
         if (categoryFilter.value !== "all") {
 
             filtered = filtered.filter(product =>
+
                 product.category === categoryFilter.value
+
             );
 
         }
+
+        // ORDENAÇÃO
 
         if (sortProducts.value !== "default") {
 
             filtered.sort((a, b) => {
 
-                if (a.price === null && b.price === null) return 0;
+                if (a.price === null && b.price === null) {
+
+                    return 0;
+
+                }
 
                 if (a.price === null) return 1;
 
@@ -225,6 +323,8 @@ function renderProducts() {
 
     }
 
+    // GERAR CARDS
+
     productsGrid.innerHTML = filtered.map(product => {
 
         const saved = favorites.includes(product.id);
@@ -235,7 +335,9 @@ function renderProducts() {
 
                 <div class="product-image">
 
-                    <button class="product-open"
+                    <button
+                        type="button"
+                        class="product-open"
                         data-open="${product.id}"
                         aria-label="Ver ${product.name}">
 
@@ -247,10 +349,11 @@ function renderProducts() {
                     </button>
 
                     <button
+                        type="button"
                         class="save-product ${saved ? "saved" : ""}"
                         data-save="${product.id}"
                         aria-pressed="${saved}"
-                        aria-label="Favoritar ${product.name}">
+                        aria-label="${saved ? "Remover dos favoritos" : "Favoritar"} ${product.name}">
 
                         <i class="bx ${saved ? "bxs-heart" : "bx-heart"}"></i>
 
@@ -272,7 +375,9 @@ function renderProducts() {
 
                         </span>
 
-                        <button class="text-link"
+                        <button
+                            type="button"
+                            class="text-link"
                             data-open="${product.id}">
 
                             Ver detalhes ↗
@@ -289,17 +394,27 @@ function renderProducts() {
 
     }).join("");
 
+    // RESULTADO VAZIO
+
     emptyProducts.hidden = filtered.length !== 0;
 
-    emptyProducts.textContent = favoritesOnly && !favorites.length
+    emptyProducts.textContent = favoritesOnly
         ? "Você ainda não adicionou nenhuma obra aos favoritos."
         : "Nenhuma obra encontrada.";
 
-    favoriteCount.textContent = favorites.length;
+    // FERRAMENTAS DO CATÁLOGO
 
-    favoriteCount.hidden = favorites.length === 0;
+    catalogTools.hidden = !expanded || favoritesOnly;
 
-    catalogTools.hidden = !expanded;
+    // TÍTULO
+
+    collectionTitle.textContent = favoritesOnly
+        ? "Meus favoritos"
+        : expanded
+            ? "Nossa coleção"
+            : "Obras em destaque";
+
+    // BOTÃO PRINCIPAL
 
     showAll.textContent = favoritesOnly
         ? "Ver coleção ↗"
@@ -307,23 +422,56 @@ function renderProducts() {
             ? "Ver menos ↑"
             : "Ver todas ↗";
 
-    document.querySelector(".collection h2").textContent =
-        favoritesOnly
-            ? "Meus favoritos"
-            : expanded
-                ? "Nossa coleção"
-                : "Obras em destaque";
+    updateFavoritesUI();
 
 }
 
 
 // ========================================
-// FAVORITOS
+// LIMPAR FILTROS
+// ========================================
+
+function clearFilters() {
+
+    searchInput.value = "";
+
+    categoryFilter.value = "all";
+
+    sortProducts.value = "default";
+
+}
+
+
+// ========================================
+// RESTAURAR COLEÇÃO
+// ========================================
+
+function restoreCollection() {
+
+    favoritesOnly = false;
+
+    expanded = true;
+
+    clearFilters();
+
+    renderProducts();
+
+}
+
+
+// ========================================
+// ADICIONAR E REMOVER FAVORITOS
 // ========================================
 
 function toggleFavorite(id) {
 
-    if (favorites.includes(id)) {
+    const product = products.find(item => item.id === id);
+
+    if (!product) return;
+
+    const alreadySaved = favorites.includes(id);
+
+    if (alreadySaved) {
 
         favorites = favorites.filter(item => item !== id);
 
@@ -332,6 +480,8 @@ function toggleFavorite(id) {
         favorites.push(id);
 
     }
+
+    let persisted = true;
 
     try {
 
@@ -342,54 +492,134 @@ function toggleFavorite(id) {
 
     } catch {
 
-        // Mantém os favoritos durante a sessão.
+        persisted = false;
 
     }
 
     renderProducts();
 
+    if (!persisted) {
+
+        showToast(
+            "Alteração válida apenas nesta sessão.",
+            "bx-info-circle"
+        );
+
+    } else if (alreadySaved) {
+
+        showToast(
+            "Obra removida dos favoritos.",
+            "bx-heart"
+        );
+
+    } else {
+
+        showToast(
+            "Obra adicionada aos favoritos!",
+            "bxs-heart"
+        );
+
+    }
+
 }
+
+
+// ========================================
+// BOTÃO DE FAVORITOS DO HEADER
+// ========================================
 
 favoriteButton.addEventListener("click", () => {
 
-    favoritesOnly = !favoritesOnly;
+    closeMenu();
 
-    expanded = false;
+    if (favoritesOnly) {
 
-    renderProducts();
+        restoreCollection();
 
-    document.getElementById("colecao").scrollIntoView();
+    } else {
+
+        favoritesOnly = true;
+
+        expanded = false;
+
+        clearFilters();
+
+        renderProducts();
+
+    }
+
+    collection.scrollIntoView({
+
+        behavior: "smooth",
+        block: "start"
+
+    });
 
 });
 
 
 // ========================================
-// FILTROS
+// LINKS DA COLEÇÃO
+// ========================================
+
+document.querySelectorAll('a[href="#colecao"]')
+    .forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            event.preventDefault();
+
+            closeMenu();
+
+            restoreCollection();
+
+            collection.scrollIntoView({
+
+                behavior: "smooth",
+                block: "start"
+
+            });
+
+            history.replaceState(null, "", "#colecao");
+
+        });
+
+    });
+
+
+// ========================================
+// BOTÃO VER TODAS
 // ========================================
 
 showAll.addEventListener("click", () => {
 
     if (favoritesOnly) {
 
-        favoritesOnly = false;
-
-        expanded = true;
+        restoreCollection();
 
     } else {
 
         expanded = !expanded;
 
+        clearFilters();
+
+        renderProducts();
+
     }
 
-    searchInput.value = "";
+    collection.scrollIntoView({
 
-    categoryFilter.value = "all";
+        behavior: "smooth",
+        block: "start"
 
-    sortProducts.value = "default";
-
-    renderProducts();
+    });
 
 });
+
+
+// ========================================
+// PESQUISA E FILTROS
+// ========================================
 
 searchInput.addEventListener("input", renderProducts);
 
@@ -399,33 +629,59 @@ sortProducts.addEventListener("change", renderProducts);
 
 
 // ========================================
-// MODAL DA OBRA
+// ABRIR DETALHES DA OBRA
 // ========================================
-
-const artModal = document.getElementById("artModal");
 
 function openArtwork(product) {
 
+    if (!product) return;
+
     const image = document.getElementById("modalImage");
 
+    const title = document.getElementById("modalTitle");
+
+    const description = document.getElementById(
+        "modalDescription"
+    );
+
+    const whatsapp = document.getElementById(
+        "modalWhatsApp"
+    );
+
     image.src = product.image;
+
     image.alt = product.name;
 
-    document.getElementById("modalTitle").textContent =
-        product.name;
+    title.textContent = product.name;
 
-    document.getElementById("modalDescription").textContent =
+    description.textContent =
         `${product.description} • ${formatPrice(product.price)}`;
 
-    const message =
-        `Olá! Vi a obra "${product.name}" no site da Fiães Artes e gostaria de mais informações.`;
+    const message = [
 
-    document.getElementById("modalWhatsApp").href =
+        "Olá! Conheci a Fiães Artes pelo site.",
+        "",
+        `Tenho interesse na obra *${product.name}*.`,
+        "",
+        "Gostaria de receber mais informações."
+
+    ].join("\n");
+
+    whatsapp.href =
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
     artModal.showModal();
 
+    artModal.scrollTop = 0;
+
+    document.body.classList.add("modal-open");
+
 }
+
+
+// ========================================
+// EVENTOS DOS CARDS
+// ========================================
 
 productsGrid.addEventListener("click", event => {
 
@@ -435,7 +691,21 @@ productsGrid.addEventListener("click", event => {
 
     if (saveButton) {
 
-        toggleFavorite(Number(saveButton.dataset.save));
+        const id = Number(saveButton.dataset.save);
+
+        toggleFavorite(id);
+
+        const updatedButton = productsGrid.querySelector(
+            `[data-save="${id}"]`
+        );
+
+        if (updatedButton) {
+
+            updatedButton.focus({
+                preventScroll: true
+            });
+
+        }
 
         return;
 
@@ -444,10 +714,57 @@ productsGrid.addEventListener("click", event => {
     if (openButton) {
 
         const product = products.find(item =>
+
             item.id === Number(openButton.dataset.open)
+
         );
 
-        if (product) openArtwork(product);
+        openArtwork(product);
+
+    }
+
+});
+
+
+// ========================================
+// PINTURA CLICÁVEL NO HERO
+// ========================================
+
+const bannerImage = document.getElementById("heroImage");
+
+bannerImage.style.cursor = "pointer";
+
+bannerImage.setAttribute("role", "button");
+
+bannerImage.setAttribute("tabindex", "0");
+
+function openBannerArtwork() {
+
+    const currentImage = bannerImage.getAttribute("src");
+
+    const product = products.find(item =>
+
+        item.image === currentImage
+
+    );
+
+    if (product) {
+
+        openArtwork(product);
+
+    }
+
+}
+
+bannerImage.addEventListener("click", openBannerArtwork);
+
+bannerImage.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        openBannerArtwork();
 
     }
 
@@ -461,13 +778,21 @@ productsGrid.addEventListener("click", event => {
 const gallery = [
 
     ["zootopia.jpeg", "Zootopia"],
+
     ["dalmata.jpeg", "Dálmata"],
+
     ["gato.jpeg", "Gato e borboleta"],
+
     ["tucano.jpeg", "Tucano"],
+
     ["senna.jpeg", "Ayrton Senna"],
+
     ["jack.jpeg", "Retrato de Jack"],
+
     ["flores.jpeg", "Flores"],
+
     ["lago.jpeg", "Lago"],
+
     ["piriquitos.jpeg", "Pássaros"]
 
 ];
@@ -478,9 +803,14 @@ gallery.forEach(([file, title]) => {
 
     const button = document.createElement("button");
 
+    button.type = "button";
+
     button.className = "gallery-item";
 
-    button.setAttribute("aria-label", `Ampliar ${title}`);
+    button.setAttribute(
+        "aria-label",
+        `Ampliar ${title}`
+    );
 
     const image = document.createElement("img");
 
@@ -497,8 +827,12 @@ gallery.forEach(([file, title]) => {
         openArtwork({
 
             name: title,
+
             image: image.src,
-            description: "Consulte a possibilidade de uma obra semelhante",
+
+            description:
+                "Consulte a possibilidade de uma obra semelhante",
+
             price: null
 
         });
@@ -508,5 +842,16 @@ gallery.forEach(([file, title]) => {
     galleryGrid.appendChild(button);
 
 });
+
+
+// ========================================
+// INICIALIZAÇÃO
+// ========================================
+
+if (window.location.hash === "#colecao") {
+
+    expanded = true;
+
+}
 
 renderProducts();
