@@ -1,0 +1,52 @@
+:root {
+
+    /* CORES */
+
+    --background: #FAF7F0;
+    --surface: #FFFDF8;
+    --cream: #F1E9DC;
+
+    --green: #173D2D;
+    --green-dark: #102E22;
+    --green-light: #2F4A45;
+
+    --terracotta: #A54120;
+    --gold: #C9A46A;
+
+    --text: #202820;
+    --muted: #625F57;
+
+    --white: #FFFFFF;
+    --border: #DDD6C9;
+
+    /* TIPOGRAFIA */
+
+    --font-title: 'Cormorant Garamond', Georgia, serif;
+
+    --font-body: 'Poppins', Arial, sans-serif;
+
+    /* DIMENSÕES */
+
+    --container: 1440px;
+
+    --header-height: 104px;
+
+    --section-spacing: 110px;
+
+    /* BORDAS */
+
+    --radius: 8px;
+
+    --pill: 100px;
+
+    /* TRANSIÇÕES */
+
+    --transition: 0.35s ease;
+
+    --smooth: 0.65s cubic-bezier(.22, 1, .36, 1);
+
+    /* SOMBRAS */
+
+    --shadow: 0 15px 40px rgba(35, 41, 30, 0.08);
+
+}
