@@ -1,0 +1,166 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #F6EBDD 0%,
+        #F4E7D4 47%,
+        #E8D7BD 100%
+    );
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../img/hero/hero.png");
+    background-size: cover;
+    background-position: left center;
+
+    opacity: 0.18;
+
+    mask-image: linear-gradient(
+        to right,
+        black 0%,
+        transparent 65%
+    );
+
+    z-index: -1;
+}
+
+.hero-container {
+    min-height: clamp(600px, 75vh, 850px);
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    gap: 50px;
+}
+
+.hero-content {
+    padding-block: 75px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(5rem, 7.8vw, 8.2rem);
+
+    line-height: 0.95;
+
+    letter-spacing: -0.055em;
+
+    margin-bottom: 30px;
+}
+
+.hero h1 em {
+    font-style: italic;
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    line-height: 1.6;
+
+    max-width: 460px;
+
+    margin-bottom: 40px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+/* OBRA PRINCIPAL */
+
+.hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    align-self: stretch;
+}
+
+.hero-art img {
+    width: 100%;
+    max-width: 590px;
+
+    height: clamp(540px, 72vh, 800px);
+
+    object-fit: cover;
+
+    object-position: center;
+
+    mix-blend-mode: multiply;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 13%,
+        black 87%,
+        transparent
+    );
+
+    transition: opacity 0.3s ease,
+                transform 0.5s ease;
+}
+
+.hero-art img.changing {
+    opacity: 0;
+    transform: translateX(15px);
+}
+
+/* CONTROLES */
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 65px;
+}
+
+.carousel-controls button {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    border: 1px solid var(--green);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 1.5rem;
+    color: var(--green);
+
+    transition: var(--transition);
+}
+
+.carousel-controls button:hover {
+    background: var(--green);
+    color: white;
+}
+
+.carousel-counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 0.95rem;
+}
+
+.counter-line {
+    width: 45px;
+    height: 1px;
+
+    background: var(--green);
+}
