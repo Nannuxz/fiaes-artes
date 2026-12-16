@@ -1,6 +1,6 @@
 // ========================================
 // FIÃES ARTES V2.1
-// CATÁLOGO E FAVORITOS
+// CATÁLOGO, GALERIA E FAVORITOS
 // ========================================
 
 
@@ -12,7 +12,7 @@ const products = [
 
     {
         id: 1,
-        name: "Borboleta Azul",
+        name: "BLUETHERFLY",
         image: "img/galeria/borboleta.jpeg",
         category: "animais",
         price: null,
@@ -75,11 +75,11 @@ const products = [
 
     {
         id: 8,
-        name: "Nossa Senhora",
+        name: "BOLSA DA MÃE",
         image: "img/categorias/bolsa da mae.png",
         category: "religioso",
         price: null,
-        description: "Pintura religiosa personalizada."
+        description: "Bolsa com pintura religiosa artesanal."
     },
 
     {
@@ -246,6 +246,7 @@ function renderProducts() {
 
     let filtered = [...products];
 
+
     // FAVORITOS
 
     if (favoritesOnly) {
@@ -258,7 +259,8 @@ function renderProducts() {
 
     }
 
-    // DESTAQUES
+
+    // OBRAS EM DESTAQUE
 
     if (!expanded && !favoritesOnly) {
 
@@ -266,7 +268,8 @@ function renderProducts() {
 
     }
 
-    // FILTROS
+
+    // FILTROS E PESQUISA
 
     if (expanded && !favoritesOnly) {
 
@@ -281,11 +284,16 @@ function renderProducts() {
             );
 
             return (
+
                 name.includes(search) ||
                 description.includes(search)
+
             );
 
         });
+
+
+        // FILTRAR POR CATEGORIA
 
         if (categoryFilter.value !== "all") {
 
@@ -297,7 +305,8 @@ function renderProducts() {
 
         }
 
-        // ORDENAÇÃO
+
+        // ORDENAÇÃO POR PREÇO
 
         if (sortProducts.value !== "default") {
 
@@ -323,7 +332,8 @@ function renderProducts() {
 
     }
 
-    // GERAR CARDS
+
+    // GERAR CARDS DOS PRODUTOS
 
     productsGrid.innerHTML = filtered.map(product => {
 
@@ -363,9 +373,17 @@ function renderProducts() {
 
                 <div class="product-info">
 
-                    <h3>${product.name}</h3>
+                    <h3>
 
-                    <p>${product.description}</p>
+                        ${product.name}
+
+                    </h3>
+
+                    <p>
+
+                        ${product.description}
+
+                    </p>
 
                     <div class="product-bottom">
 
@@ -394,6 +412,7 @@ function renderProducts() {
 
     }).join("");
 
+
     // RESULTADO VAZIO
 
     emptyProducts.hidden = filtered.length !== 0;
@@ -402,17 +421,20 @@ function renderProducts() {
         ? "Você ainda não adicionou nenhuma obra aos favoritos."
         : "Nenhuma obra encontrada.";
 
+
     // FERRAMENTAS DO CATÁLOGO
 
     catalogTools.hidden = !expanded || favoritesOnly;
 
-    // TÍTULO
+
+    // TÍTULO DA SEÇÃO
 
     collectionTitle.textContent = favoritesOnly
         ? "Meus favoritos"
         : expanded
             ? "Nossa coleção"
             : "Obras em destaque";
+
 
     // BOTÃO PRINCIPAL
 
@@ -421,6 +443,9 @@ function renderProducts() {
         : expanded
             ? "Ver menos ↑"
             : "Ver todas ↗";
+
+
+    // ATUALIZAR FAVORITOS
 
     updateFavoritesUI();
 
@@ -498,6 +523,9 @@ function toggleFavorite(id) {
 
     renderProducts();
 
+
+    // NOTIFICAÇÕES
+
     if (!persisted) {
 
         showToast(
@@ -551,6 +579,7 @@ favoriteButton.addEventListener("click", () => {
     collection.scrollIntoView({
 
         behavior: "smooth",
+
         block: "start"
 
     });
@@ -576,11 +605,16 @@ document.querySelectorAll('a[href="#colecao"]')
             collection.scrollIntoView({
 
                 behavior: "smooth",
+
                 block: "start"
 
             });
 
-            history.replaceState(null, "", "#colecao");
+            history.replaceState(
+                null,
+                "",
+                "#colecao"
+            );
 
         });
 
@@ -610,6 +644,7 @@ showAll.addEventListener("click", () => {
     collection.scrollIntoView({
 
         behavior: "smooth",
+
         block: "start"
 
     });
@@ -618,14 +653,23 @@ showAll.addEventListener("click", () => {
 
 
 // ========================================
-// PESQUISA E FILTROS
+// EVENTOS DE PESQUISA E FILTROS
 // ========================================
 
-searchInput.addEventListener("input", renderProducts);
+searchInput.addEventListener(
+    "input",
+    renderProducts
+);
 
-categoryFilter.addEventListener("change", renderProducts);
+categoryFilter.addEventListener(
+    "change",
+    renderProducts
+);
 
-sortProducts.addEventListener("change", renderProducts);
+sortProducts.addEventListener(
+    "change",
+    renderProducts
+);
 
 
 // ========================================
@@ -657,18 +701,28 @@ function openArtwork(product) {
     description.textContent =
         `${product.description} • ${formatPrice(product.price)}`;
 
+
+    // MENSAGEM PERSONALIZADA DO WHATSAPP
+
     const message = [
 
         "Olá! Conheci a Fiães Artes pelo site.",
+
         "",
+
         `Tenho interesse na obra *${product.name}*.`,
+
         "",
+
         "Gostaria de receber mais informações."
 
     ].join("\n");
 
     whatsapp.href =
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+
+    // ABRIR MODAL
 
     artModal.showModal();
 
@@ -689,6 +743,9 @@ productsGrid.addEventListener("click", event => {
 
     const openButton = event.target.closest("[data-open]");
 
+
+    // FAVORITAR OBRA
+
     if (saveButton) {
 
         const id = Number(saveButton.dataset.save);
@@ -702,7 +759,9 @@ productsGrid.addEventListener("click", event => {
         if (updatedButton) {
 
             updatedButton.focus({
+
                 preventScroll: true
+
             });
 
         }
@@ -710,6 +769,9 @@ productsGrid.addEventListener("click", event => {
         return;
 
     }
+
+
+    // ABRIR DETALHES
 
     if (openButton) {
 
@@ -738,6 +800,7 @@ bannerImage.setAttribute("role", "button");
 
 bannerImage.setAttribute("tabindex", "0");
 
+
 function openBannerArtwork() {
 
     const currentImage = bannerImage.getAttribute("src");
@@ -756,7 +819,16 @@ function openBannerArtwork() {
 
 }
 
-bannerImage.addEventListener("click", openBannerArtwork);
+
+// CLIQUE NA PINTURA
+
+bannerImage.addEventListener(
+    "click",
+    openBannerArtwork
+);
+
+
+// ACESSIBILIDADE PELO TECLADO
 
 bannerImage.addEventListener("keydown", event => {
 
@@ -772,7 +844,7 @@ bannerImage.addEventListener("keydown", event => {
 
 
 // ========================================
-// GALERIA
+// GALERIA DE OBRAS
 // ========================================
 
 const gallery = [
@@ -785,7 +857,7 @@ const gallery = [
 
     ["tucano.jpeg", "Tucano"],
 
-    ["senna.jpeg", "Ayrton Senna"],
+    ["senna.jpeg", "OLHAR DE CAMPEÃO"],
 
     ["jack.jpeg", "Retrato de Jack"],
 
@@ -796,6 +868,11 @@ const gallery = [
     ["piriquitos.jpeg", "Pássaros"]
 
 ];
+
+
+// ========================================
+// RENDERIZAR GALERIA
+// ========================================
 
 const galleryGrid = document.getElementById("galleryGrid");
 
@@ -812,6 +889,9 @@ gallery.forEach(([file, title]) => {
         `Ampliar ${title}`
     );
 
+
+    // CRIAR IMAGEM
+
     const image = document.createElement("img");
 
     image.src = `img/galeria/${file}`;
@@ -821,6 +901,9 @@ gallery.forEach(([file, title]) => {
     image.loading = "lazy";
 
     button.appendChild(image);
+
+
+    // ABRIR IMAGEM EM MODAL
 
     button.addEventListener("click", () => {
 
@@ -855,3 +938,5 @@ if (window.location.hash === "#colecao") {
 }
 
 renderProducts();
+
+console.log("Catálogo da Fiães Artes carregado.");
